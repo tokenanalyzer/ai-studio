@@ -72,6 +72,9 @@ export default function Navbar() {
             <Link to="/about" className="relative transition-colors hover:text-bone">About</Link>
           </li>
           <li>
+            <Link to="/blog" className="relative transition-colors hover:text-bone">Blog</Link>
+          </li>
+          <li>
             <Link to="/privacy" className="relative transition-colors hover:text-bone">Privacy</Link>
           </li>
         </ul>
@@ -124,6 +127,9 @@ export default function Navbar() {
           ))}
           <li>
             <Link to="/about" className="block py-2" onClick={() => setOpen(false)}>About</Link>
+          </li>
+          <li>
+            <Link to="/blog" className="block py-2" onClick={() => setOpen(false)}>Blog</Link>
           </li>
           <li>
             <Link to="/privacy" className="block py-2" onClick={() => setOpen(false)}>Privacy</Link>

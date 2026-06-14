@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger)
 export default function WarpSpeed() {
   const shipSectionRef = useRef(null)
   const planetSectionRef = useRef(null)
-  const shipImgRef = useRef(null)
+  const videoWrapRef = useRef(null)
   const planetImgRef = useRef(null)
   const shipTextRef = useRef(null)
   const planetTextRef = useRef(null)
@@ -16,17 +16,15 @@ export default function WarpSpeed() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // ── PANEL 1: Spaceship ─────────────────────────────────────────
-      // Ship flies in from left + subtle float
+      // ── PANEL 1: Video wrapper fades + slides in ────────────────
       gsap.fromTo(
-        shipImgRef.current,
-        { x: '120%', opacity: 0, rotate: -8, scale: 0.75 },
+        videoWrapRef.current,
+        { x: '60%', opacity: 0, scale: 0.88 },
         {
           x: '0%',
           opacity: 1,
-          rotate: 0,
           scale: 1,
-          duration: 1.1,
+          duration: 1.2,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: shipSectionRef.current,
@@ -36,10 +34,10 @@ export default function WarpSpeed() {
         }
       )
 
-      // Continuous gentle float on ship
-      gsap.to(shipImgRef.current, {
-        y: -18,
-        duration: 3.2,
+      // Gentle float on video container
+      gsap.to(videoWrapRef.current, {
+        y: -14,
+        duration: 4,
         ease: 'sine.inOut',
         yoyo: true,
         repeat: -1,
@@ -83,7 +81,7 @@ export default function WarpSpeed() {
         )
       })
 
-      // ── DIVIDER between panels ──────────────────────────────────────
+      // ── DIVIDER ─────────────────────────────────────────────────
       gsap.fromTo(
         dividerRef.current,
         { scaleX: 0 },
@@ -99,8 +97,7 @@ export default function WarpSpeed() {
         }
       )
 
-      // ── PANEL 2: Planet ─────────────────────────────────────────────
-      // Planet zooms in from right
+      // ── PANEL 2: Planet ──────────────────────────────────────────
       gsap.fromTo(
         planetImgRef.current,
         { scale: 1.25, opacity: 0, x: '15%' },
@@ -118,7 +115,6 @@ export default function WarpSpeed() {
         }
       )
 
-      // Planet text slides in
       gsap.fromTo(
         planetTextRef.current,
         { y: 40, opacity: 0 },
@@ -135,7 +131,6 @@ export default function WarpSpeed() {
         }
       )
 
-      // Slow parallax on planet as it scrolls away
       gsap.to(planetImgRef.current, {
         yPercent: 12,
         ease: 'none',
@@ -153,7 +148,7 @@ export default function WarpSpeed() {
 
   return (
     <>
-      {/* ── PANEL 1 — Spaceship Approach ─────────────────────────── */}
+      {/* ── PANEL 1 — Warp Speed (video) ─────────────────────────── */}
       <section
         id="services"
         ref={shipSectionRef}
@@ -161,7 +156,7 @@ export default function WarpSpeed() {
       >
         <div className="ambient-grid pointer-events-none absolute inset-0 z-0 opacity-20" />
 
-        {/* Warp streak lines — full width behind content */}
+        {/* Warp streak lines */}
         <div className="pointer-events-none absolute inset-0 z-0 flex flex-col justify-center gap-5 overflow-hidden">
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <span
@@ -173,11 +168,11 @@ export default function WarpSpeed() {
           ))}
         </div>
 
-        {/* Strong orange ambient glow top-right */}
+        {/* Ambient orange from right */}
         <div className="pointer-events-none absolute right-0 top-0 h-full w-[55%] bg-gradient-to-l from-orange/12 via-orange/4 to-transparent" />
 
         <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 px-6 md:px-10 lg:grid-cols-2 lg:gap-16">
-          {/* Left — Text block with visible backdrop */}
+          {/* Left — text */}
           <div ref={shipTextRef}>
             <p className="mb-4 font-mono text-xs uppercase tracking-wider2 text-orange-soft">// 03 — Velocity</p>
             <h2 className="font-display text-5xl font-bold leading-[1.05] tracking-tightest text-bone sm:text-6xl lg:text-7xl">
@@ -190,7 +185,6 @@ export default function WarpSpeed() {
               AI product in days, not quarters.
             </p>
 
-            {/* Stats row */}
             <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
               {[
                 { n: '7 Days', l: 'Avg. Prototype' },
@@ -214,27 +208,54 @@ export default function WarpSpeed() {
             </div>
           </div>
 
-          {/* Right — Spaceship image */}
+          {/* Right — VIDEO replaces ship image */}
           <div className="relative flex items-center justify-center">
-            {/* Glow halo behind ship */}
-            <div className="absolute inset-0 rounded-3xl bg-orange/10 blur-3xl" />
+            {/* Outer ambient glow halo */}
             <div
-              ref={shipImgRef}
-              className="relative w-full max-w-md lg:max-w-none"
-              style={{ filter: 'drop-shadow(0 0 60px rgba(249,115,22,0.35))' }}
+              className="pointer-events-none absolute inset-[-12%] rounded-[3rem] blur-3xl"
+              style={{ background: 'radial-gradient(ellipse, rgba(249,115,22,0.18) 0%, transparent 70%)' }}
+            />
+
+            {/* Video wrapper — animated by GSAP */}
+            <div
+              ref={videoWrapRef}
+              className="relative w-full max-w-md overflow-hidden rounded-3xl lg:max-w-none"
+              style={{
+                boxShadow: '0 0 60px rgba(249,115,22,0.3), 0 0 120px rgba(249,115,22,0.12)',
+                border: '1px solid rgba(249,115,22,0.22)',
+              }}
             >
-              <img
-                src="/53255.jpg"
-                alt="Red starfighter ship streaking through the upper atmosphere"
-                className="w-full rounded-3xl object-cover ring-1 ring-orange/25"
+              {/* The video itself */}
+              <video
+                src="/spaceship.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full"
+                style={{
+                  display: 'block',
+                  filter: 'brightness(0.88) contrast(1.08) saturate(1.1)',
+                }}
               />
-              {/* Orange aura overlay on ship */}
-              <div className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-tl from-orange/15 via-transparent to-transparent" />
+
+              {/* Dark vignette top + bottom — blends video into dark bg */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/60 via-transparent to-ink/70" />
+              {/* Left fade — blends into text area */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/55 via-transparent to-transparent" />
+              {/* Orange cinematic tint overlay — ties to site palette */}
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{ background: 'rgba(249,115,22,0.07)', mixBlendMode: 'screen' }}
+              />
+              {/* Top border glow line */}
+              <div className="pointer-events-none absolute left-4 right-4 top-0 h-px bg-gradient-to-r from-transparent via-orange/80 to-transparent" />
+              {/* Bottom border glow line */}
+              <div className="pointer-events-none absolute bottom-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-orange/50 to-transparent" />
             </div>
           </div>
         </div>
 
-        {/* Bottom fade into divider */}
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-ink to-transparent" />
       </section>
 
@@ -257,26 +278,19 @@ export default function WarpSpeed() {
         ref={planetSectionRef}
         className="relative flex min-h-screen w-full items-center overflow-hidden bg-ink py-20"
       >
-        {/* Planet image — full bleed background on mobile, right side on desktop */}
         <div className="pointer-events-none absolute inset-0 lg:left-[40%]">
-          <div
-            ref={planetImgRef}
-            className="h-full w-full"
-          >
+          <div ref={planetImgRef} className="h-full w-full">
             <img
               src="/53256.jpg"
               alt="A massive red planet with a small craft drifting in orbit"
               className="ken-burns h-full w-full object-cover object-center"
             />
-            {/* Dark overlay so text on left is always readable */}
             <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/20 lg:via-ink/60 lg:to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-ink/30" />
-            {/* Orange aura from planet */}
             <div className="absolute inset-0 bg-gradient-to-l from-orange/12 via-transparent to-transparent" />
           </div>
         </div>
 
-        {/* Ambient orange glow orb */}
         <div className="pointer-events-none absolute right-[15%] top-1/3 h-96 w-96 rounded-full bg-orange/8 blur-[100px]" />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-10">
@@ -294,7 +308,6 @@ export default function WarpSpeed() {
               team that's proud of what they shipped.
             </p>
 
-            {/* Feature chips */}
             <div className="mt-8 flex flex-wrap gap-3">
               {['Production Code', 'Live Demo', 'Full Handoff', 'CI/CD Ready'].map((chip) => (
                 <span key={chip}
