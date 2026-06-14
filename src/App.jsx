@@ -1,21 +1,25 @@
+import { Routes, Route, useLocation } from 'react-router-dom'
+import { AnimatePresence } from 'framer-motion'
 import Navbar from './components/Navbar'
-import HeroSection from './components/HeroSection'
-import AISprint from './components/AISprint'
-import WarpSpeed from './components/WarpSpeed'
-import TeamSection from './components/TeamSection'
-import Footer from './components/Footer'
+import Home from './pages/Home'
+import About from './pages/About'
+import PrivacyPolicy from './pages/PrivacyPolicy'
+import Admin from './pages/Admin'
 
 function App() {
+  const location = useLocation()
+
   return (
     <div className="relative min-h-screen w-full bg-ink font-body text-bone">
       <Navbar />
-      <main>
-        <HeroSection />
-        <AISprint />
-        <WarpSpeed />
-        <TeamSection />
-      </main>
-      <Footer />
+      <AnimatePresence mode="wait">
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/admin" element={<Admin />} />
+        </Routes>
+      </AnimatePresence>
     </div>
   )
 }

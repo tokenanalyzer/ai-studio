@@ -72,9 +72,11 @@ export default function TeamSection() {
   return (
     <section id="about" ref={sectionRef} className="relative w-full bg-ink py-28">
       <div className="ambient-grid pointer-events-none absolute inset-0 opacity-20" />
+      {/* Subtle orange ambient glow top-right */}
+      <div className="pointer-events-none absolute right-0 top-0 h-[40%] w-[40%] bg-gradient-to-bl from-orange/6 to-transparent" />
 
       <div className="relative z-10 mx-auto grid max-w-7xl gap-14 px-6 md:px-10 lg:grid-cols-2 lg:items-center lg:gap-20">
-        {/* Left — portrait, cropped to the lower/body portion of the visor image */}
+        {/* Left — portrait */}
         <div ref={imgRef} className="relative order-1">
           <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] lg:max-w-none">
             <img
@@ -84,9 +86,11 @@ export default function TeamSection() {
               style={{ objectPosition: '50% 75%' }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent" />
-            <div className="absolute inset-0 ring-1 ring-inset ring-crimson/15" />
+            {/* Orange aura ring on portrait */}
+            <div className="absolute inset-0 ring-1 ring-inset ring-orange/20" />
+            <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-orange/8 to-transparent" />
           </div>
-          <div className="absolute -bottom-6 -right-4 hidden rounded-2xl border border-line bg-surface/80 px-5 py-4 backdrop-blur-md sm:block">
+          <div className="absolute -bottom-6 -right-4 hidden glass-card rounded-2xl px-5 py-4 sm:block">
             <p className="font-mono text-xs uppercase tracking-wider2 text-mute">Studio collective</p>
             <p className="font-display text-lg font-semibold text-bone">12 countries · 100+ disciplines</p>
           </div>
@@ -94,8 +98,8 @@ export default function TeamSection() {
 
         {/* Right — heading + circular counters */}
         <div className="order-2">
-          <p className="mb-5 font-mono text-xs uppercase tracking-wider2 text-crimson-soft">// 04 — The Studio</p>
-          <h2 className="font-display text-4xl font-bold leading-[1.08] tracking-tightest text-bone sm:text-5xl lg:text-6xl">
+          <p className="mb-5 font-mono text-xs uppercase tracking-wider2 text-orange-soft">// 04 — The Studio</p>
+          <h2 className="font-display text-4xl font-bold leading-[1.08] tracking-tightest text-bone sm:text-5xl lg:text-6xl glow-orange-sm">
             Meet The Minds
             <br />
             Behind The Work
@@ -106,7 +110,7 @@ export default function TeamSection() {
             curiosity.
           </p>
 
-          {/* Circular counters */}
+          {/* Circular counters with orange rings */}
           <div className="mt-10 flex flex-wrap items-center gap-8 sm:justify-end lg:justify-start">
             {COUNTERS.map((counter, i) => (
               <div key={counter.label} className="flex items-center gap-4">
@@ -119,7 +123,7 @@ export default function TeamSection() {
                       cy="60"
                       r={RADIUS}
                       fill="none"
-                      stroke="#ff2d3e"
+                      stroke="#f97316"
                       strokeWidth="6"
                       strokeLinecap="round"
                     />
@@ -127,7 +131,7 @@ export default function TeamSection() {
                   <div className="absolute inset-0 flex items-center justify-center">
                     <span
                       ref={(el) => (numberRefs.current[i] = el)}
-                      className="font-display text-3xl font-bold text-bone sm:text-4xl"
+                      className="font-display text-3xl font-bold text-bone sm:text-4xl glow-orange-sm"
                     >
                       0
                     </span>
