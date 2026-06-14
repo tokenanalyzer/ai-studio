@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
@@ -47,8 +48,11 @@ function BlogCard({ post, index }) {
     ? post.content.replace(/<[^>]+>/g, '').slice(0, 160) + '…'
     : post.excerpt || ''
 
+  const href = `/blog/${post.slug || post.id}`
+
   return (
-    <article
+    <Link
+      to={href}
       ref={cardRef}
       className="glass-card group flex flex-col rounded-2xl overflow-hidden transition-all duration-300 hover:scale-[1.015]"
     >
@@ -108,7 +112,7 @@ function BlogCard({ post, index }) {
           </span>
         </div>
       </div>
-    </article>
+    </Link>
   )
 }
 
