@@ -42,3 +42,9 @@ externalPort = 3001
 deploymentTarget = "static"
 build = ["npm", "run", "build"]
 publicDir = "dist"
+
+[userenv]
+
+[userenv.shared]
+VITE_SUPABASE_URL = "https://hrckbewxgdfdxfvniysi.supabase.co"
+VITE_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhyY2tiZXd4Z2RmZHhmdm5peXNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE0MjU4MjcsImV4cCI6MjA5NzAwMTgyN30.ZpoHw_UsL6kOXkqXqutMvpX116kd57_MifztpF6Ljmg"
