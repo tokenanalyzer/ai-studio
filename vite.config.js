@@ -8,4 +8,18 @@ export default defineConfig({
     port: 5000,
     allowedHosts: true,
   },
+  build: {
+    chunkSizeWarningLimit: 600,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom'],
+          'router': ['react-router-dom'],
+          'motion': ['framer-motion'],
+          'gsap': ['gsap'],
+          'supabase': ['@supabase/supabase-js'],
+        },
+      },
+    },
+  },
 })

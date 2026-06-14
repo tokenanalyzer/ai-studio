@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import HeroSection from '../components/HeroSection'
 import AISprint from '../components/AISprint'
+import ServicesSection from '../components/ServicesSection'
 import WarpSpeed from '../components/WarpSpeed'
 import TeamSection from '../components/TeamSection'
 import LeadForm from '../components/LeadForm'
@@ -17,6 +18,7 @@ export default function Home() {
     <motion.main variants={pageVariants} initial="initial" animate="animate" exit="exit">
       <HeroSection />
       <AISprint />
+      <ServicesSection />
       <WarpSpeed />
       <TeamSection />
       <LeadForm />
