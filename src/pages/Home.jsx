@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import HeroSection from '../components/HeroSection'
 import AISprint from '../components/AISprint'
 import ServicesSection from '../components/ServicesSection'
+import Testimonials from '../components/Testimonials'
 import WarpSpeed from '../components/WarpSpeed'
 import TeamSection from '../components/TeamSection'
 import LeadForm from '../components/LeadForm'
@@ -19,6 +20,7 @@ export default function Home() {
       <HeroSection />
       <AISprint />
       <ServicesSection />
+      <Testimonials />
       <WarpSpeed />
       <TeamSection />
       <LeadForm />
